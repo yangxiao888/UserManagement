@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+  reactive:
+    session:
+      timeout: 5d # 配置session失效的时间
+
+  servlet:
+    context-path: /api # 请求地址///
+
+spring:
+  profiles:
+    active: local #项目在启动时激活local配置文件
+  application:
+    name: user-center
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/usermanagement?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 1234
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false  # MyBatis-Plus默认开启下划线转驼峰,因为数据库设计的不是下划线，
+  global-config:
+    db-config:
+      logic-delete-field: idDelete #mp的逻辑删除
+      logic-not-delete-value: 0 # 默认未删除值
+      logic-delete-value: 1 # 默认已删除值
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html  #访问路径
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs #访问路径
+  group-configs:
+    - group: 'default' #默认分组
+      paths-to-match: '/**' #要映射的访问路径，我这里直接使用了通配符，所有都用，也可以根据自己不同业务的需要自己设置
+      packages-to-scan: com.yangxiao.usercenter.controller #要扫描的包路径，也可以根据组进行细分，我这里直接在controller下了
+
+
+
